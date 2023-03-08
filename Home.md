@@ -18,5 +18,5 @@ Communication between ESP32's, using ESP-NOW.<br>
 <h3>Others functions</h3>
 <h3>Data Structures</h3>
 <p>As the ESP-NOW protocol uses a payload up to a 250-byte, data structures are limited to this size. Therefore, if you need to modify  this structure make a payload test before implement it.</p>
-<h4></h4>
+<h4>Message response</h4>
 
