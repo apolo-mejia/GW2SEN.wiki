@@ -17,6 +17,14 @@ Communication between ESP32's, using ESP-NOW.<br>
 <h3>Call back Functions</h3>
 <h3>Others functions</h3>
 <h3>Data Structures</h3>
-<p>As the ESP-NOW protocol uses a payload up to a 250-byte, data structures are limited to this size. Therefore, if you need to modify  this structure make a payload test before implement it.</p>
+<p>As the ESP-NOW protocol uses a payload up to a 250-byte, data structures are limited to this size. Therefore, if you need to modify  this structure make a payload test before implement it. All data structures used to interchange data should have global scope.</p>
 <h4>Message response</h4>
+typedef struct struct_message { <br>
+´´´byte mac[6];           // Sender's MAC´´´
+>   byte s2write;          // bandera de estados
+>   int variable;      // que variables vamos a afectar
+>   int tsample, nsamples;  // tiempoapertuta y numero de muestras
+>   int pos[2];         // en que posiciones¿afectar?
+>   float datos[50];    // en si los datos
+} struct_message;
 
