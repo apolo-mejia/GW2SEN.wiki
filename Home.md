@@ -11,4 +11,12 @@ Communication between ESP32's, using ESP-NOW.<br>
 <p>An ESP32 connected to a Computer via USB, via this interface peripheral an API request the measures from sensors. The code gateway should upload to this ESP32.</p>
 <h3>SENSOR</h3>
 <p>An ESP32 located in sensors is controlling the peripherals used for data acquisition, this data is store fist in the internal memory and then transmitted to GATEWAY - ESP32, in order to accomplish the requests made by Computer </p>
+<h1>Operation</h1>
+<p>Note that in this protocol does not exits something like MASTER-SLAVE roles, any rol mentioned do not escape of the inner scope.</p>
+<h2>Pier using</h2>
+<h3>Call back Functions</h3>
+<h3>Others functions</h3>
+<h3>Data Structures</h3>
+<p>As the ESP-NOW protocol uses a payload up to a 250-byte, data structures are limited to this size. Therefore, if you need to modify  this structure make a payload test before implement it.</p>
+<h4></h4>
 
