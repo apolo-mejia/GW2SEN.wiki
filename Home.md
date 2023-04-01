@@ -26,13 +26,13 @@ An ESP32 connected to a Computer via USB, via this interface peripheral an API r
 ### SENSOR
 An ESP32 located in sensors is controlling the peripherals used for data acquisition, this data is store fist in the internal memory and then transmitted to GATEWAY - ESP32, in order to accomplish the requests made by the Computer.
 # Operation
-Note that in this protocol does not exits something like MASTER-SLAVE roles, any rol mentioned do not escape of the inner scope.
+Note that in this protocol does not exits something like MASTER-SLAVE roles, any role mentioned do not escape of the inner scope proyect.
 ## Pier using
 ### Others functions
 ### Data Structures
 As the ESP-NOW protocol uses a payload up to a 250-byte, data structures are limited to this size. Therefore, if you need to modify  this structure make a payload test before implement it. All data structures used to interchange data should have global scope.
 #### Requesting Structure
-This is the structure in charge of asking for measures.\
+This is the structure in charge of asking for measures.
 ```
 typedef struct struct_message2 {
     byte request;           // request needed
@@ -55,7 +55,7 @@ The request are dealing with binary mask at de sensor-side, clearing bit to bit 
 
 **Example given: ** From a Gateway ESP32 
 #### Response Structure
-This is the structure which transport the measures data, \
+This is the structure which transport the data, form measures. 
 ```
 typedef struct struct_message {
   byte mac[6];            // Sender's MAC
