@@ -30,7 +30,7 @@ Note that in this protocol does not exits something like MASTER-SLAVE roles, any
 ## Pier using
 ### Others functions
 ### Data Structures
-As the ESP-NOW protocol uses a payload up to a 250-byte, data structures are limited to this size. Therefore, if you need to modify  this structure make a payload test before implement it. All data structures used to interchange data should have global scope.
+As the ESP-NOW protocol uses a payload up to a 250-byte, data structures are limited to this size. Therefore, if you need to modify  this structure make a payload test before implement it. All data structures used to interchange data should have code global scope.
 #### Requesting Structure
 This is the structure in charge of asking for measures.
 ```
@@ -46,7 +46,7 @@ The request are dealing with binary mask at de sensor-side, clearing bit to bit 
 |0x00|b00000000|The request is clear|
 |0x01|b00000001|Take acceleration data in 3 axis|
 |0x02|b00000010|Send acceleration 3 axis data|
-|0x04|b00000100||
+|0x04|b00000100|Pairing request|
 |0x08|b00001000||
 |0x10|b00010000||
 |0x20|b00100000||
@@ -58,7 +58,7 @@ The request are dealing with binary mask at de sensor-side, clearing bit to bit 
 This is the structure which transport the data, form measures. 
 ```
 typedef struct struct_message {
-  byte mac[6];            // Sender's MAC
+  char id[12];            // Name + identification
   byte s2write;           // s2write flag
   int variable;           // Variable to be affected
   int tsample, nsamples;  // en-lapsed time of the measure ad number of samples
@@ -117,7 +117,7 @@ void enviopack(float medida[1750], int lon){
 }
 ```
 #### GATEWAY OnDataRecv Callback function
-This `OnDataOnRecv` function is invoked every time a registered is sending data. At this side this is in-charge of register sensor data in a internal memory to be used later.
+This `OnDataOnRecv` function is invoked every time a registered is sending data. At this side (Gateway) is in-charge of register sensor data in a internal memory to be used later.
 
 ```
 void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
