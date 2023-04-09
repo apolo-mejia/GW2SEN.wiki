@@ -75,7 +75,7 @@ This `variable` is a pointer to allocate the data in the inner memory of receive
 |0x0002|b0000000000000010|accy|Vector points of acceleration in y axis|
 |0x0004|b0000000000000100|accz|Vector points of acceleration in z axis|
 |0x0008|b0000000000001000|temp|Temperature form ADC - termocouple|
-|0x0010|b0000000000010000|N/A|No assigned|
+|0x0010|b0000000000010000|MAC Senders|Save a MAC Sender to a caheAddress|
 |0x0020|b0000000000100000|N/A|No assigned|
 |0x0040|b0000000001000000|N/A|No assigned|
 |0x0080|b0000000010000000|N/A|No assigned|
